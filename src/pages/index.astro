@@ -1,0 +1,248 @@
+---
+import Base from '../layouts/Base.astro';
+import Tower from '../components/Tower.astro';
+import Challenge from '../components/Challenge.astro';
+import Diagramas from '../components/Diagramas.astro';
+import Faq from '../components/Faq.astro';
+import Roadmap from '../components/Roadmap.astro';
+import FeedbackForm from '../components/FeedbackForm.astro';
+import { CONFIG, url } from '../config';
+
+// Capturas reales del juego web con sus globos de estado (posición en % de la pantalla)
+const pantallas = [
+  { src: 'assets/shots/web-velocidad.jpg', alt: 'Nivel 3: el reto de 140 m en 10 s con los ítems 1, 9 y 14', hud: 'NIVEL 3 · VELOCIDAD · V = D / T',
+    burbujas: [{ x: 1.5, y: 5, t: '< 140 m ÷ 10 s = ?', c: 'or' }, { x: 33, y: 31, t: '14 m/s ✓', c: 'cy' }, { x: 17, y: 31, t: '9 m/s ✗' }] },
+  { src: 'assets/shots/web-tiempo.jpg', alt: 'Nivel 1: el rompecabezas del retrato del abuelo con el reloj en 01:07', hud: 'NIVEL 1 · TIEMPO · 16 PIEZAS EN 70 S',
+    burbujas: [{ x: 3, y: 2, t: '< armando el retrato 7/16', c: 'or' }, { x: 48, y: 69, t: '< Gravi espera', c: 'cy' }] },
+  { src: 'assets/shots/web-distancia.jpg', alt: 'Nivel 2: Gravi recorre el camino de cajas con el contador de distancia', hud: 'NIVEL 2 · DISTANCIA · CAJAS DE 10 M',
+    burbujas: [{ x: 43, y: 74, t: '< midiendo: 40 m', c: 'or' }, { x: 61, y: 4, t: 'camino de 100 m → portal', c: 'cy' }] },
+  { src: 'assets/shots/web-tutorial.jpg', alt: 'Tutorial: Gravi junto a la caja que debe empujar hasta el botón', hud: 'TUTORIAL · LA CAJA ACTIVA LA PLATAFORMA',
+    burbujas: [{ x: 18, y: 64, t: '< empujando con E', c: 'or' }, { x: 40, y: 62, t: 'caja → botón', c: 'cy' }] },
+  { src: 'assets/shots/web-final.jpg', alt: 'Final: Gravi en el ascensor frente al recuerdo de la velocidad', hud: 'FINAL · LOS RECUERDOS DE I.N.',
+    burbujas: [{ x: 51, y: 62, t: '< “Lo llamé velocidad.”', c: 'or' }] },
+];
+
+const gallery = [
+  { src: 'assets/shots/web-velocidad.jpg', alt: 'Nivel 3: el reto de 140 m en 10 s, con ítems de 1, 9 y 14 m/s', tag: 'WEB' },
+  { src: 'assets/shots/web-tiempo.jpg', alt: 'Nivel 1: el rompecabezas del retrato contra reloj', tag: 'WEB' },
+  { src: 'assets/shots/web-distancia.jpg', alt: 'Nivel 2: el contador de distancia sobre los caminos de cajas', tag: 'WEB' },
+  { src: 'assets/shots/portal.jpg', alt: 'PreFinal: el portal hacia la cima de la torre', tag: 'UNITY' },
+  { src: 'assets/shots/final.jpg', alt: 'Final: Gravi frente a los recuerdos del abuelo', tag: 'UNITY' },
+  { src: 'assets/shots/aula.jpg', alt: 'Aula educativa: repaso de los conceptos', tag: 'UNITY' },
+];
+const marquee = ['Tiempo', 'Distancia', 'Velocidad', 'v = d / t', 'MRU', 'Juego serio', 'Pixel art', 'Phaser 3', 'Unity 6'];
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+    <canvas class="streaks" data-rayas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="badges">
+        <span class="pill acc"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z" /></svg><span><small>Foro Regional COMIE 2026</small><b>Región Noreste</b></span></span>
+        <span class="pill"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17l7 4 7-4v-3.8L12 17z" /></svg><span><small>Proyecto de tesis</small><b>Juego serio · UNISUR</b></span></span>
+        <span class="pill"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18v12H3zm2 2v8h14V7zm3 12h8v2H8z" /></svg><span><small>Sin instalar</small><b>Se juega en el navegador</b></span></span>
+      </div>
+      <p class="version">Gravi en el Vacío · {CONFIG.version}</p>
+      <h1>La física no se memoriza. <span class="acc">Se recorre.</span></h1>
+      <p class="lead">Gravi encuentra el diario de su abuelo, el físico <strong>I.N.</strong>, y sube una torre suspendida en el vacío. Cada piso es un concepto del movimiento rectilíneo uniforme: <strong>tiempo</strong>, <strong>distancia</strong> y <strong>velocidad</strong>.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={url('jugar/')}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z" /></svg>
+          Jugar gratis
+        </a>
+        <a class="btn btn-ghost" href="#arquitectura">Ver cómo está hecho</a>
+      </div>
+      <p class="fine">Computadora con teclado · Chrome, Edge o Firefox · datos de juego anónimos</p>
+
+      <div class="screen" data-pantalla>
+        <div class="screen-in">
+          {pantallas.map((p, i) => (
+            <img src={url(p.src)} alt={p.alt} width="1280" height="720" class={i === 0 ? 'on' : ''} data-hud={p.hud} fetchpriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} />
+          ))}
+          {pantallas.map((p, i) => (
+            <div data-capa={String(i)} hidden={i !== 0}>
+              {p.burbujas.map((b) => <span class={`bubble ${b.c ?? ''}`} style={`left:${b.x}%;top:${b.y}%`}>{b.t}</span>)}
+            </div>
+          ))}
+          <div class="screen-hud"><span data-hud>{pantallas[0].hud}</span><span>JCGI.LAT/GRAVI-VACIO</span></div>
+        </div>
+      </div>
+      <div class="dots" role="group" aria-label="Elegir captura">
+        {pantallas.map((p, i) => <button type="button" aria-label={`Captura ${i + 1}: ${p.alt}`} class={i === 0 ? 'on' : ''}></button>)}
+      </div>
+    </div>
+    <div class="walker" aria-hidden="true"><div class="sprite sprite-walk"></div></div>
+  </section>
+
+  <!-- CIFRAS -->
+  <section class="stats wrap" aria-label="El juego en cifras">
+    <div class="stat"><b data-count="16">16</b><span>piezas del retrato del abuelo</span></div>
+    <div class="stat"><b data-count="70" data-suffix=" s">70 s</b><span>en el reloj del nivel de tiempo</span></div>
+    <div class="stat"><b data-count="100" data-suffix=" m">100 m</b><span>mide el único camino correcto</span></div>
+    <div class="stat"><b class="mono">140 m / 10 s</b><span>el último salto del nivel de velocidad</span></div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="section wrap problem">
+    <p class="kicker reveal">El problema</p>
+    <h2 class="reveal">Todos se saben <span class="acc mono">v = d / t</span>. Casi nadie siente qué significa.</h2>
+    <div class="two-col reveal">
+      <p>En la clase tradicional de cinemática la fórmula llega antes que la pregunta. El estudiante la repite, pero no siente qué significa recorrer 140 metros en 10 segundos.</p>
+      <p>En Gravi el orden se invierte: primero aparece un salto imposible, luego la necesidad de calcular. La fórmula es la herramienta para pasar, no el tema del examen.</p>
+    </div>
+    <figure class="quote reveal">
+      <blockquote>“Sin tiempo, Gravi, no hay cambio. Y sin cambio, no hay historia.”</blockquote>
+      <figcaption><img src={url('assets/img/new-robot.png')} alt="" class="pixel avatar" width="28" height="62" /> New, el robot mentor · Nivel 1</figcaption>
+    </figure>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[...marquee, ...marquee].map((m) => <span>{m}</span>)}
+    </div>
+  </div>
+
+  <Tower />
+  <Challenge />
+  <Diagramas />
+
+  <!-- PERSONAJES -->
+  <section class="section wrap cast">
+    <p class="kicker reveal">Personajes</p>
+    <h2 class="reveal">Una nieta, un robot y <span class="acc">un diario.</span></h2>
+    <div class="cards three">
+      <article class="card reveal">
+        <div class="card-art"><div class="sprite sprite-idle" role="img" aria-label="Gravi en animación de reposo"></div></div>
+        <h3>Gravi</h3>
+        <p>Curiosa, lógica y testaruda. Camina, salta, se agacha y empuja cajas: cada movimiento termina siendo una medición.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-art"><img src={url('assets/img/new-robot.png')} alt="New, robot en pixel art" class="pixel" width="64" height="142" /></div>
+        <h3>New</h3>
+        <p>Robot mentor. Acompaña cada nivel con frases cortas y, al final, conduce el Aula educativa.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-art"><img src={url('assets/img/abuelo-newton.png')} alt="El abuelo I.N. en pixel art" class="pixel" width="128" height="128" /></div>
+        <h3>I.N., el abuelo</h3>
+        <p>Físico, explorador y soñador. Desapareció en el vacío y dejó notas firmadas con dos iniciales que cualquier físico reconoce.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="section wrap" id="galeria">
+    <p class="kicker reveal">Galería</p>
+    <h2 class="reveal">Capturas del juego.</h2>
+    <p class="sub reveal">La versión web reproduce los escenarios de Unity sprite por sprite. Las marcadas <span class="mono">WEB</span> son del juego en el navegador.</p>
+    <div class="gallery reveal">
+      {gallery.map((g) => (
+        <button type="button" aria-label={`Ampliar: ${g.alt}`}><img src={url(g.src)} alt={g.alt} loading="lazy" width="1600" height="900" /><span>{g.tag}</span></button>
+      ))}
+    </div>
+    <dialog class="lightbox" aria-label="Captura ampliada">
+      <button class="icon-btn close" type="button" aria-label="Cerrar">✕</button>
+      <figure style="margin:0"><img src="" alt="" /><figcaption></figcaption></figure>
+    </dialog>
+  </section>
+
+  <!-- COMPARATIVA -->
+  <section class="section wrap">
+    <p class="kicker reveal">Por qué un juego</p>
+    <h2 class="reveal">El mismo contenido, <span class="acc">otra experiencia.</span></h2>
+    <div class="table-wrap reveal">
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="sr-only">Aspecto</span></th><th scope="col">Ejercicio de libro</th><th scope="col" class="us">Gravi en el Vacío</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Contexto</th><td>Un auto genérico en una carretera</td><td class="us">Un salto que Gravi necesita dar</td></tr>
+          <tr><th scope="row">Error</th><td>Respuesta marcada en rojo</td><td class="us">Gravi cae y lo intenta otra vez</td></tr>
+          <tr><th scope="row">Tiempo</th><td>Un dato del enunciado</td><td class="us">Un reloj que corre mientras resuelves</td></tr>
+          <tr><th scope="row">Distancia</th><td>Un número en metros</td><td class="us">Un contador que sube con cada caja</td></tr>
+          <tr><th scope="row">Motivación</th><td>La calificación</td><td class="us">Descubrir qué le pasó al abuelo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FORMAS DE USO (tabla tipo precios) -->
+  <section class="section wrap" id="aula">
+    <div class="head-rule reveal"><h2>Formas de usar Gravi</h2></div>
+    <p class="sub-mono reveal">Para jugar, para enseñar y para investigar. Todo es gratis.</p>
+    <div class="cards three plans">
+      <article class="card plan reveal">
+        <h3>Estudiante</h3>
+        <p class="plan-note">En el navegador, sin cuenta ni instalación.</p>
+        <p class="price">$0<small>/siempre</small></p>
+        <a class="btn btn-dark" href={url('jugar/')}>Jugar ahora ↗</a>
+        <ul>
+          <li>Historia completa: tutorial, 3 niveles y final</li>
+          <li>Retos de tiempo, distancia y velocidad</li>
+          <li>Aula educativa al terminar</li>
+        </ul>
+      </article>
+      <article class="card plan featured reveal">
+        <h3>Docente</h3>
+        <p class="plan-note">Para una sesión de 50 minutos con tu grupo.</p>
+        <p class="price">$0<small>/clase</small></p>
+        <a class="btn btn-primary" href={url('docentes/')}>Ir a docentes →</a>
+        <ul>
+          <li>Propuesta de clase paso a paso</li>
+          <li>Pre-test y post-test de MRU en línea</li>
+          <li>Formulario para compartir resultados</li>
+        </ul>
+      </article>
+      <article class="card plan reveal">
+        <h3>Investigación</h3>
+        <p class="plan-note">El proyecto de tesis, abierto.</p>
+        <p class="price">Abierto</p>
+        <a class="btn btn-dark" href={url('proyecto/')}>Ver el proyecto →</a>
+        <ul>
+          <li>Documento de diseño (GDD)</li>
+          <li>Arquitectura y roadmap</li>
+          <li>Datos anónimos de juego y de tests</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="section wrap" id="video">
+    <p class="kicker reveal">Presentación</p>
+    <h2 class="reveal">Gravi en menos de <span class="acc">dos minutos.</span></h2>
+    <div class="window video-frame reveal">
+      <div class="window-bar"><i></i><i></i><i></i><span>gravi-presentacion.mp4</span></div>
+      {CONFIG.videoReady ? (
+        <video controls preload="none" poster={url('assets/shots/portal.jpg')} playsinline>
+          <source src={url(CONFIG.videoSrc)} type="video/mp4" />
+          Tu navegador no puede reproducir este video.
+        </video>
+      ) : (
+        <div class="game-shell"><div class="game-soon" style={`background-image:url(${url('assets/shots/portal.jpg')})`}><div><p class="kicker">Video en producción</p><h3>El tráiler llega muy pronto.</h3></div></div></div>
+      )}
+    </div>
+  </section>
+
+  <Roadmap compact />
+  <Faq />
+  <FeedbackForm />
+
+  <!-- CIERRE -->
+  <section class="closing">
+    <div class="wrap closing-inner">
+      <img src={url('assets/img/gravi-cape.png')} alt="" class="closing-art" width="458" height="532" loading="lazy" data-parallax="-10" />
+      <div class="reveal">
+        <h2>Gravi ya subió la torre. <span class="acc">Ahora te toca a ti.</span></h2>
+        <div class="cta-row" style="justify-content:center">
+          <a class="btn btn-primary" href={url('jugar/')}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z" /></svg>Jugar en el navegador
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { montarPantalla } from '../scripts/pantalla';
+  const p = document.querySelector<HTMLElement>('.hero');
+  if (p) montarPantalla(p);
+</script>

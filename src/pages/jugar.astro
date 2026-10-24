@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONFIG, url } from '../config';
+
+const src = CONFIG.gameUrl || (CONFIG.gameBuildInSite ? url('juego/index.html') : '');
+const keys = [
+  { k: ['←', '→'], alt: ['A', 'D'], t: 'Caminar' },
+  { k: ['Espacio'], alt: ['W'], t: 'Saltar (más alto si lo mantienes)' },
+  { k: ['S'], alt: ['Ctrl'], t: 'Agacharse' },
+  { k: ['E'], plus: 'dirección', t: 'Empujar cajas' },
+  { k: ['Shift'], t: 'Correr' },
+  { k: ['Esc'], t: 'Pausa' },
+];
+---
+<Base title="Jugar — Gravi en el Vacío" description="Juega Gravi en el Vacío directamente en el navegador.">
+  <section class="page-head">
+    <canvas class="streaks" data-rayas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="kicker mono">Jugar</p>
+      <h1>Sube la torre <span class="grad">desde tu navegador.</span></h1>
+      <p class="sub">Necesitas una computadora con teclado. Haz clic dentro del juego para activar el sonido y los controles. La primera vez verás el aviso de privacidad.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="window">
+      <div class="window-bar">
+        <i></i><i></i><i></i><span class="mono">jcgi.lat/gravi-vacio</span>
+        <em class={`status ${src ? 'ok' : 'run'}`}>{src ? '● en línea' : 'próximamente'}</em>
+      </div>
+      <div class="game-shell" id="game-shell">
+        {src ? (
+          <iframe src={src} title="Gravi en el Vacío" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="lazy"></iframe>
+        ) : (
+          <div class="game-soon" style={`background-image:url(${url('assets/shots/distancia.jpg')})`}>
+            <div>
+              <p class="mono kicker">Build web en preparación</p>
+              <h2 style="font-size:clamp(1.6rem,3vw,2.4rem)">La versión para navegador está en camino.</h2>
+              <p style="max-width:52ch;margin-inline:auto">Estamos optimizando el juego para la web (semanas 2 y 3 del roadmap). Mientras tanto, prueba el reto de velocidad.</p>
+              <a class="btn btn-primary" href={url('#reto')}>Probar el reto v = d / t</a>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+    {src && (
+      <div class="cta-row">
+        <button class="btn btn-ghost" type="button" id="fullscreen">Pantalla completa</button>
+        <a class="btn btn-ghost" href={src} rel="noopener" target="_blank">Abrir en otra pestaña</a>
+        {CONFIG.itchUrl && <a class="btn btn-ghost" href={CONFIG.itchUrl} rel="noopener">Abrir en itch.io</a>}
+      </div>
+    )}
+  </section>
+
+  <section class="section wrap">
+    <p class="kicker mono reveal">Controles</p>
+    <h2 class="reveal">Seis teclas bastan.</h2>
+    <div class="keys reveal">
+      {keys.map((k) => (
+        <div class="key">
+          <div>{k.k.map((x) => <kbd>{x}</kbd>)}{k.alt && <span class="dim small"> o </span>}{k.alt?.map((x) => <kbd>{x}</kbd>)}{k.plus && <span class="dim small"> + {k.plus}</span>}</div>
+          <p>{k.t}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="kicker mono reveal">Antes de empezar</p>
+    <h2 class="reveal">Requisitos y consejos.</h2>
+    <div class="cards three">
+      <article class="card reveal"><h3>Navegador</h3><p>Chrome o Edge actualizados ofrecen el mejor rendimiento. Firefox y Safari también funcionan.</p></article>
+      <article class="card reveal"><h3>Audio</h3><p>El navegador solo reproduce sonido después de un clic. Usa audífonos: los diálogos de New y del abuelo cuentan la historia.</p></article>
+      <article class="card reveal"><h3>En clase</h3><p>Si juegan muchos a la vez, carga la página antes de la sesión: la primera descarga es la más pesada.</p></article>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.getElementById('fullscreen')?.addEventListener('click', () => {
+    document.getElementById('game-shell')?.requestFullscreen?.();
+  });
+</script>

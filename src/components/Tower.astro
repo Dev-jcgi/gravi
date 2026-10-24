@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import { url } from '../config';
+
+const niveles = (await getCollection('niveles')).sort((a, b) => a.data.orden - b.data.orden);
+const rendered = await Promise.all(niveles.map(async (n) => ({ n, Content: (await render(n)).Content })));
+---
+<section class="section tower" id="torre">
+  <div class="wrap">
+    <p class="kicker mono reveal">La Torre</p>
+    <h2 class="reveal">Cinco pisos. Un diario. Un abuelo que se adelantó.</h2>
+    <p class="sub reveal">Cada piso guarda una página del diario de I.N. y una mecánica que convierte un concepto en una decisión. Haz scroll: Gravi va subiendo contigo.</p>
+
+    <div class="tower-stage">
+      <div class="climber" aria-hidden="true"><div class="sprite sprite-walk"></div></div>
+      <ol class="floors">
+        {rendered.map(({ n, Content }) => (
+          <li class="floor">
+            <div class="floor-tag mono">{n.data.piso}</div>
+            <div class="window">
+              <div class="window-bar">
+                <i></i><i></i><i></i><span class="mono">{n.data.archivo}</span>
+                <em class={`status ${n.data.estadoTipo}`}>{n.data.estado}</em>
+              </div>
+              <div class="floor-body">
+                {n.data.imagen ? (
+                  <img src={url(n.data.imagen)} alt={n.data.alt} loading="lazy" width="1600" height="900" />
+                ) : (
+                  <div class="floor-art">
+                    {n.data.arte?.map((a) => <img src={url(a)} alt="" class="pixel" loading="lazy" />)}
+                  </div>
+                )}
+                <div class="floor-text">
+                  <p class="kicker mono" style="margin-bottom:6px">{n.data.concepto}</p>
+                  <h3>{n.data.titulo}</h3>
+                  <div class="floor-copy"><Content /></div>
+                  <pre class="code mono"><code set:html={n.data.codigo.trimEnd()} /></pre>
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "aprende",
+  "pregunta": "¿Qué se aprende jugando?",
+  "respuesta": "Los conceptos base del Movimiento Rectilíneo Uniforme: tiempo transcurrido, distancia entre dos puntos y velocidad como la relación entre ambos (v = d / t)."
+ },
+ {
+  "id": "edad",
+  "pregunta": "¿Para qué edad está pensado?",
+  "respuesta": "Para estudiantes de secundaria y bachillerato que empiezan cinemática. También funciona como repaso."
+ },
+ {
+  "id": "instalar",
+  "pregunta": "¿Hay que instalar algo?",
+  "respuesta": "No. Se juega en el navegador de una computadora con teclado, en jcgi.lat/gravi-vacio. Recomendamos Chrome o Edge actualizados."
+ },
+ {
+  "id": "movil",
+  "pregunta": "¿Funciona en celular o tablet?",
+  "respuesta": "Todavía no: los controles son de teclado. Los controles táctiles están en el roadmap."
+ },
+ {
+  "id": "datos",
+  "pregunta": "¿Se guardan datos de los estudiantes?",
+  "respuesta": "Solo eventos anónimos (tiempo por nivel, camino elegido, ítems elegidos, caídas) y las respuestas del pre-test y post-test, para la evaluación de la tesis. No se piden nombres ni correos. Al empezar puedes elegir «Jugar solo en local» y los eventos no salen de tu navegador."
+ },
+ {
+  "id": "docente",
+  "pregunta": "Soy docente, ¿cómo lo uso en clase?",
+  "respuesta": "En la página para docentes hay una propuesta de sesión de 50 minutos, el pre-test y post-test, y un formulario para contarnos cómo te fue."
+ },
+ {
+  "id": "in",
+  "pregunta": "¿Quién es I.N.?",
+  "respuesta": "El abuelo de Gravi firma sus notas con sus iniciales. Te dejamos descubrirlo jugando."
+ },
+ {
+  "id": "unity",
+  "pregunta": "¿Es el mismo juego que la versión de Unity?",
+  "respuesta": "Sí. La versión web lee las escenas del proyecto Unity y reproduce sus escenarios, textos, voces, tiempos y mecánicas con Phaser 3, para que se pueda jugar sin instalar nada."
+ }
+]

@@ -1,0 +1,8 @@
+[
+  {"id": "s1", "semana": 1, "titulo": "Bases para publicar", "detalle": "Control de versiones, licencias revisadas y un proyecto más ligero.", "estado": "hecho"},
+  {"id": "s2", "semana": 2, "titulo": "Juego en la web", "detalle": "Versión Phaser 3 que reproduce las escenas de Unity, publicada en jcgi.lat/gravi-vacio.", "estado": "hecho"},
+  {"id": "s3", "semana": 3, "titulo": "Sitio y presentación", "detalle": "Este sitio, los diagramas de arquitectura y la ponencia del Foro Regional COMIE 2026.", "estado": "en curso"},
+  {"id": "s4", "semana": 4, "titulo": "Música con licencia libre", "detalle": "Reemplazar las pistas de referencia por música propia o CC0 antes de difundir el juego.", "estado": "pendiente"},
+  {"id": "s5", "semana": 5, "titulo": "Prueba en aula", "detalle": "Sesión con estudiantes, pre-test y post-test con la telemetría anónima.", "estado": "pendiente"},
+  {"id": "s6", "semana": 6, "titulo": "Versión 1.0", "detalle": "Ajustes a partir de los datos, nombres del equipo y créditos completos.", "estado": "pendiente"}
+]

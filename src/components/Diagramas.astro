@@ -1,0 +1,32 @@
+---
+// Diagramas animados de arquitectura y diseño del juego (JointJS + anime.js)
+const vistas = [
+  { id: 'arquitectura', t: 'Arquitectura de software', icono: 'M4 5h16v4H4zm0 6h7v8H4zm9 0h7v8h-7z' },
+  { id: 'recorrido', t: 'Recorrido del juego', icono: 'M4 6h10a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h12v2H8a5 5 0 0 1 0-10h6a1 1 0 0 0 0-2H4z' },
+  { id: 'ciclo', t: 'Ciclo de aprendizaje', icono: 'M12 4a8 8 0 1 1-7.4 5H2l3.5-4L9 9H6.7A6 6 0 1 0 12 6z' },
+];
+---
+<section class="section wrap" id="arquitectura">
+  <div class="head-rule reveal"><h2>Cómo está hecho</h2></div>
+  <p class="sub-mono reveal">Del proyecto Unity a tu navegador: la arquitectura del juego web, el recorrido de sus escenas y el ciclo de aprendizaje de cada nivel.</p>
+
+  <div class="reveal" data-diagramas>
+    <div class="seg" role="tablist" aria-label="Diagramas">
+      {vistas.map((v, i) => (
+        <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-diagrama={v.id}>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d={v.icono} /></svg>{v.t}
+        </button>
+      ))}
+    </div>
+    <div class="diagram">
+      <div class="diagram-paper" role="img" aria-label="Diagrama interactivo del juego"></div>
+      <p class="diagram-note" aria-live="polite"></p>
+      <div class="diagram-legend"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-diagramas]');
+  if (root) import('../scripts/diagramas').then((m) => m.montarDiagramas(root));
+</script>

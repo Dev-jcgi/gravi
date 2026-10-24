@@ -1,0 +1,29 @@
+---
+---
+<section class="section wrap" id="reto">
+  <p class="kicker mono reveal">Pruébalo aquí</p>
+  <h2 class="reveal">¿Qué ítem tomarías?</h2>
+  <p class="sub reveal">Es el mismo reto del piso 3, con los mismos números del juego. Calcula la velocidad necesaria y elige.</p>
+
+  <div class="challenge window reveal" data-challenge>
+    <div class="window-bar"><i></i><i></i><i></i><span class="mono">reto_velocidad</span><em class="status run js-step mono">1 / 3</em></div>
+    <div class="challenge-body">
+      <div class="panel">
+        <p class="mono small">Debes realizar un salto, calculando la velocidad.</p>
+        <dl class="mono">
+          <div><dt>Distancia a recorrer</dt><dd class="js-d">12 m</dd></div>
+          <div><dt>Tiempo disponible</dt><dd class="js-t">2 s</dd></div>
+        </dl>
+        <p class="small">¿Cuál es el ítem correcto de la velocidad necesaria?</p>
+      </div>
+      <div class="items js-items" role="group" aria-label="Ítems de velocidad"></div>
+      <p class="feedback mono js-feedback" role="status" aria-live="polite"></p>
+      <button class="btn btn-ghost btn-sm js-next" type="button" hidden>Siguiente reto →</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initChallenge } from '../scripts/challenge';
+  document.querySelectorAll<HTMLElement>('[data-challenge]').forEach(initChallenge);
+</script>

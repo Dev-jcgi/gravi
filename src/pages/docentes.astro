@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import FeedbackForm from '../components/FeedbackForm.astro';
+import { url } from '../config';
+
+const sesion = [
+  { min: '0–5', t: 'Pre-test', d: 'Cada estudiante responde el pre-test con el código que le asignes.' },
+  { min: '5–10', t: 'Presentación', d: 'Muestra el video y plantea la pregunta: ¿qué significa ir a 14 m/s?' },
+  { min: '10–35', t: 'Juego', d: 'Tutorial y los tres pisos. Pide que anoten cada cálculo del piso 3 en una hoja.' },
+  { min: '35–42', t: 'Aula Educativa', d: 'Repaso guiado dentro del juego: tiempo, distancia y velocidad.' },
+  { min: '42–47', t: 'Post-test', d: 'Las mismas preguntas, con el mismo código, para comparar.' },
+  { min: '47–50', t: 'Cierre', d: 'Discusión: ¿qué error cometieron en el juego y qué aprendieron de él?' },
+];
+
+type Q = { q: string; opts: string[]; ok: number };
+const preguntas: Q[] = [
+  { q: 'Un carrito recorre 30 m en 6 s con velocidad constante. ¿Cuál es su velocidad?', opts: ['3 m/s', '5 m/s', '36 m/s', '180 m/s'], ok: 1 },
+  { q: 'Si Gravi camina a 2 m/s durante 8 s, ¿qué distancia recorre?', opts: ['4 m', '6 m', '10 m', '16 m'], ok: 3 },
+  { q: 'Un tren va a 20 m/s. ¿Cuánto tarda en recorrer 100 m?', opts: ['5 s', '80 s', '120 s', '2000 s'], ok: 0 },
+  { q: 'En el Movimiento Rectilíneo Uniforme (MRU), la velocidad…', opts: ['aumenta con el tiempo', 'es constante', 'disminuye con el tiempo', 'depende de la masa'], ok: 1 },
+  { q: 'Dos caminos unen los puntos A y B. ¿Qué cambia si Gravi elige el más largo?', opts: ['La posición de B', 'La distancia recorrida', 'La masa de Gravi', 'Nada'], ok: 1 },
+  { q: 'Para cruzar 140 m en 10 s, ¿qué velocidad necesita Gravi?', opts: ['7 m/s', '10 m/s', '14 m/s', '1400 m/s'], ok: 2 },
+];
+---
+<Base title="Docentes — Gravi en el Vacío" description="Propuesta de clase de 50 minutos, pre-test y post-test de MRU y formulario de resultados.">
+  <section class="page-head">
+    <canvas class="streaks" data-rayas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="kicker mono">Para docentes</p>
+      <h1>Una clase de cinemática <span class="grad">que se juega.</span></h1>
+      <p class="sub">Una propuesta lista para 50 minutos, un test antes y después para medir el cambio, y un canal directo con el equipo de investigación.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="#test">Ir al pre-test / post-test</a><a class="btn btn-ghost" href={url('jugar/')}>Abrir el juego</a></div>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:60px">
+    <p class="kicker mono reveal">Sesión sugerida</p>
+    <h2 class="reveal">50 minutos, seis momentos.</h2>
+    <ol class="timeline">
+      {sesion.map((s) => (
+        <li class="tl reveal"><span class="tl-week mono">min {s.min}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section wrap" id="test">
+    <p class="kicker mono reveal">Pre-test / post-test</p>
+    <h2 class="reveal">Seis preguntas de MRU.</h2>
+    <p class="sub reveal">Responde con el código que te dio tu docente (por ejemplo <span class="mono">GRUPO3-07</span>). No escribas tu nombre. Al terminar verás tu puntaje.</p>
+
+    <form class="form reveal" data-sheet="test" id="quiz" style="max-width:820px">
+      <div class="row">
+        <label>Código de estudiante
+          <input name="codigo" required pattern="[A-Za-z0-9\-]{3,20}" placeholder="GRUPO3-07" autocomplete="off" />
+          <span class="hint">3 a 20 letras, números o guiones</span>
+        </label>
+        <label>Momento
+          <select name="momento" required>
+            <option value="">Elige</option>
+            <option value="pre">Antes de jugar (pre-test)</option>
+            <option value="post">Después de jugar (post-test)</option>
+          </select>
+        </label>
+      </div>
+      {preguntas.map((p, i) => (
+        <div class="quiz-q">
+          <fieldset>
+            <legend>{i + 1}. {p.q}</legend>
+            <div class="opts">
+              {p.opts.map((o, j) => (
+                <label><input type="radio" name={`p${i + 1}`} value={j} required /> {o}</label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+      ))}
+      <input type="hidden" name="puntaje" />
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+      <div class="cta-row" style="margin-top:0">
+        <button class="btn btn-primary" type="submit">Enviar respuestas</button>
+        <button class="btn btn-ghost" type="button" id="score-only">Solo ver mi puntaje</button>
+      </div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <p class="feedback mono" id="score" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <FeedbackForm title="¿Cómo te fue en clase?" intro="Cuéntanos cómo usaste Gravi con tu grupo: qué funcionó, qué no y qué te gustaría que tuviera. Si dejas tu correo te compartimos los resultados de la tesis." />
+</Base>
+
+<script define:vars={{ claves: preguntas.map((p) => p.ok) }}>
+  const form = document.getElementById('quiz');
+  const out = document.getElementById('score');
+  const score = () => {
+    const fd = new FormData(form);
+    let ok = 0;
+    claves.forEach((k, i) => { if (String(fd.get('p' + (i + 1))) === String(k)) ok++; });
+    form.querySelector('[name=puntaje]').value = String(ok);
+    out.textContent = 'Puntaje: ' + ok + ' / ' + claves.length;
+    out.className = 'feedback mono ' + (ok >= claves.length - 1 ? 'good' : '');
+    return ok;
+  };
+  form.addEventListener('collect', (e) => { e.detail.puntaje = String(score()); });
+  document.getElementById('score-only').addEventListener('click', () => { if (form.reportValidity()) score(); });
+</script>

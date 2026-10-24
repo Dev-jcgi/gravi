@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import { url } from '../config';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const items = (await getCollection('roadmap')).sort((a, b) => a.data.semana - b.data.semana);
+const tipo = { hecho: 'ok', 'en curso': 'run', pendiente: '' } as const;
+---
+<section class="section wrap" id="roadmap">
+  <p class="kicker mono reveal">Roadmap</p>
+  <h2 class="reveal">Del proyecto de tesis a un juego en la web.</h2>
+  <ol class="timeline">
+    {items.map((r) => (
+      <li class={`tl reveal ${r.data.estado === 'en curso' ? 'now' : ''}`}>
+        <span class="tl-week mono">Semana {r.data.semana}</span>
+        <h3>{r.data.titulo}</h3>
+        <p>{r.data.detalle}</p>
+        {r.data.estado !== 'pendiente' && <em class={`status ${tipo[r.data.estado]}`}>{r.data.estado}</em>}
+      </li>
+    ))}
+  </ol>
+  <p class="after reveal">
+    Más adelante: nivel de <strong>Posición</strong> (coordenadas X, Y), nivel de <strong>Aceleración</strong> y Modo Explorador.
+    {compact && <><br /><a href={url('proyecto/#roadmap-detalle')}>Ver el roadmap detallado →</a></>}
+  </p>
+</section>

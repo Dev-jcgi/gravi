@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+const faq = await getCollection('faq');
+---
+<section class="section wrap" id="faq">
+  <div class="head-rule reveal"><h2>Preguntas frecuentes</h2></div>
+  <p class="sub-mono reveal">Todo lo que necesitas saber antes de jugar o llevar Gravi a tu clase.</p>
+  <div class="faq reveal">
+    {faq.map((f) => (
+      <details>
+        <summary>{f.data.pregunta}</summary>
+        <p>{f.data.respuesta}</p>
+      </details>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Roadmap from '../components/Roadmap.astro';
+import { url } from '../config';
+// Copia sincronizada desde la raíz del proyecto Unity por scripts/sync-docs.mjs
+import { Content as RoadmapDetalle } from '../data/ROADMAP.md';
+
+const stack = [
+  { t: 'Juego original', d: 'Unity 6.5 · C#' },
+  { t: 'Juego web', d: 'Phaser 3.90 · Vite' },
+  { t: 'Exportación', d: 'Python · PyYAML · Pillow' },
+  { t: 'Arte', d: 'Pixel art 64×64' },
+  { t: 'Sitio', d: 'Astro · anime.js · JointJS' },
+  { t: 'Datos', d: 'Firebase (anónimo)' },
+];
+const creditos = [
+  ['Personajes (Gravi, New, I.N.)', 'Equipo Gravi', 'Propio'],
+  ['Escenarios industriales', 'Pack de terceros “CyberPunk”', 'Por documentar en CREDITS.md'],
+  ['Íconos de tiempo, distancia y velocidad', 'Generados con IA por el equipo', 'Revisar términos de la herramienta'],
+  ['Música', 'En reemplazo', 'Licencia libre (CC0 / CC-BY) — roadmap 0.2'],
+  ['Voces', 'Equipo Gravi', 'Propio'],
+  ['Tipografías', 'Inter, Inter Tight, JetBrains Mono, Press Start 2P', 'SIL Open Font License'],
+  ['Librerías del sitio', 'Astro, anime.js, JointJS', 'MIT · MIT · MPL 2.0'],
+];
+---
+<Base title="Proyecto — Gravi en el Vacío" description="Documento de diseño, roadmap de publicación, tecnología y créditos del proyecto Gravi en el Vacío.">
+  <section class="page-head">
+    <canvas class="streaks" data-rayas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="kicker mono">El proyecto</p>
+      <h1>Un juego serio <span class="grad">hecho para una tesis.</span></h1>
+      <p class="sub">Gravi en el Vacío nace como proyecto de investigación sobre aprendizaje de la cinemática con juegos serios. Aquí está todo lo que hay detrás: diseño, tecnología, plan de publicación y créditos.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={url('descargas/Gravi_Guion-GDD_v2.docx')} download>Descargar GDD (.docx)</a>
+        <a class="btn btn-ghost" href={url('descargas/ROADMAP.md')} download>Descargar roadmap (.md)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:60px">
+    <p class="kicker mono reveal">Objetivo</p>
+    <h2 class="reveal">Que el MRU se entienda haciendo.</h2>
+    <div class="two-col reveal">
+      <p>El juego traduce tres conceptos —tiempo, distancia y velocidad— en mecánicas: un rompecabezas contra reloj, una elección entre caminos medidos y saltos que exigen calcular v = d / t. Se diseñó en Unity y se publica en la web con Phaser 3, que reproduce las mismas escenas.</p>
+      <p>Cada nivel registra eventos anónimos y el sitio aplica un pre-test y post-test. Con esos datos la tesis evalúa si jugar cambia la comprensión de los conceptos.</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="kicker mono reveal">Tecnología</p>
+    <h2 class="reveal">Con qué está hecho.</h2>
+    <div class="stats reveal" style="margin-top:0;grid-template-columns:repeat(3,1fr)">
+      {stack.map((s) => <div class="stat"><span>{s.t}</span><b style="font-size:1.3rem;margin-top:10px">{s.d}</b></div>)}
+    </div>
+    <p class="after reveal">El diagrama completo de la arquitectura está en la <a href={url('#arquitectura')}>página de inicio</a>.</p>
+  </section>
+
+  <Roadmap />
+
+  <section class="section wrap" id="roadmap-detalle">
+    <p class="kicker mono reveal">Roadmap detallado</p>
+    <h2 class="reveal">Diagnóstico, fases y riesgos.</h2>
+    <details class="window reveal" style="padding:0">
+      <summary class="window-bar" style="cursor:pointer"><i></i><i></i><i></i><span class="mono">ROADMAP.md · abrir</span></summary>
+      <div class="prose" style="padding:8px 28px 28px;max-width:none"><RoadmapDetalle /></div>
+    </details>
+  </section>
+
+  <section class="section wrap" id="creditos">
+    <p class="kicker mono reveal">Créditos y licencias</p>
+    <h2 class="reveal">Quién hizo qué.</h2>
+    <div class="table-wrap reveal">
+      <table class="compare">
+        <thead><tr><th scope="col">Recurso</th><th scope="col">Autoría</th><th scope="col">Licencia</th></tr></thead>
+        <tbody>{creditos.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="after small dim reveal">Esta tabla se completará con el inventario de licencias (tarea 0.3 del roadmap) antes de publicar el juego.</p>
+  </section>
+
+  <section class="section wrap">
+    <p class="kicker mono reveal">Equipo</p>
+    <h2 class="reveal">Las personas detrás de Gravi.</h2>
+    <div class="cards three">
+      <article class="card reveal"><p class="plan-name mono">Dirección y diseño</p><h3 style="margin-top:8px">Por confirmar</h3><p>Diseño del juego, narrativa y evaluación educativa.</p></article>
+      <article class="card reveal"><p class="plan-name mono">Programación</p><h3 style="margin-top:8px">Por confirmar</h3><p>Mecánicas en Unity, niveles y versión web.</p></article>
+      <article class="card reveal"><p class="plan-name mono">Arte y audio</p><h3 style="margin-top:8px">Por confirmar</h3><p>Pixel art de personajes, animaciones y voces.</p></article>
+    </div>
+  </section>
+</Base>

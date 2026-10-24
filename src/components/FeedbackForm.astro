@@ -1,0 +1,55 @@
+---
+interface Props { title?: string; intro?: string }
+const {
+  title = 'Cuéntanos qué te pareció.',
+  intro = 'Tu opinión nos ayuda a mejorar el juego y forma parte de la evaluación de la tesis. No pedimos datos personales.',
+} = Astro.props;
+---
+<section class="section wrap" id="comentarios">
+  <p class="kicker mono reveal">Comentarios</p>
+  <h2 class="reveal">{title}</h2>
+  <p class="sub reveal">{intro}</p>
+
+  <form class="form reveal" data-sheet="comentario">
+    <div class="row">
+      <label>Soy…
+        <select name="rol" required>
+          <option value="">Elige una opción</option>
+          <option>Estudiante</option>
+          <option>Docente</option>
+          <option>Madre, padre o tutor</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label>Nivel educativo <span class="hint">(opcional)</span>
+        <select name="nivel">
+          <option value="">—</option>
+          <option>Secundaria</option>
+          <option>Bachillerato</option>
+          <option>Universidad</option>
+        </select>
+      </label>
+    </div>
+
+    <fieldset class="form" style="border:0;padding:0;margin:0">
+      <legend style="font-weight:500;margin-bottom:6px">¿Te ayudó a entender velocidad = distancia ÷ tiempo?</legend>
+      <div class="rating">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <label><input type="radio" name="utilidad" value={n} required /><span>{n}</span></label>
+        ))}
+      </div>
+      <span class="hint">1 = nada · 5 = mucho</span>
+    </fieldset>
+
+    <label>¿Qué mejorarías?
+      <textarea name="comentario" maxlength="1500" placeholder="Lo que más te gustó, lo que te confundió, errores que encontraste…" required></textarea>
+    </label>
+    <label>Correo <span class="hint">(opcional, solo si quieres respuesta)</span>
+      <input type="email" name="correo" autocomplete="email" />
+    </label>
+    <!-- Campo trampa contra bots: debe quedar vacío -->
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+    <div><button class="btn btn-primary" type="submit">Enviar comentario</button></div>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
