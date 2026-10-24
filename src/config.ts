@@ -14,6 +14,8 @@ export const CONFIG = {
   /** Video de presentación (ruta dentro de public/). */
   videoSrc: 'assets/video/gravi-presentacion.mp4',
   videoReady: true,
+  /** Presentación de la ponencia en el Foro Regional COMIE 2026 (Región Noreste). */
+  ponenciaUrl: 'https://jcgi.lat/foro-2026/',
   /** Repositorio público del proyecto (opcional). */
   repoUrl: '',
   version: 'GRAVI.MRU.0.9',

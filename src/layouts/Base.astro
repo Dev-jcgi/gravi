@@ -19,6 +19,7 @@ const nav = [
   { href: 'jugar/', label: 'Jugar' },
   { href: 'docentes/', label: 'Docentes' },
   { href: 'proyecto/', label: 'Proyecto' },
+  { href: '#ponencia', label: 'Ponencia', home: true },
   { href: '#arquitectura', label: 'Arquitectura', home: true },
 ];
 const isActive = (href: string) => (href === '' ? path === '/' : path.startsWith('/' + href.replace(/\/$/, '')));
@@ -92,6 +93,7 @@ const ogImage = new URL(url(image), Astro.site ?? 'https://example.com').href;
           <a href={url('jugar/')}>Jugar</a>
           <a href={url('#torre')}>La Torre</a>
           <a href={url('#reto')}>Reto de velocidad</a>
+          <a href={CONFIG.ponenciaUrl} target="_blank" rel="noopener">Ponencia COMIE 2026 ↗</a>
           <a href={url('#arquitectura')}>Arquitectura</a>
           <a href={url('#video')}>Presentación</a>
         </div>

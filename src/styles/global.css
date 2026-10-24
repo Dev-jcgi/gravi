@@ -480,3 +480,17 @@ p { margin: 0 0 1em; }
 .key kbd { display: inline-block; min-width: 46px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line-2); border-bottom-width: 3px; font: 600 .9rem var(--mono); background: var(--surface-2); margin: 2px; }
 .key p { margin: 10px 0 0; color: var(--ink-3); font: 400 .84rem var(--mono); }
 @media (max-width: 760px) { .keys { grid-template-columns: 1fr 1fr; } }
+
+/* ====== Ponencia COMIE 2026 ====== */
+.ponencia { display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px; align-items: start; }
+.deck-shell { position: relative; aspect-ratio: 16 / 9; background: #fbf8f2; }
+.deck-shell iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ponencia-info { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.ponencia-info p { color: var(--ink-2); }
+.ponencia-info b { color: var(--ink); }
+.ponencia-info .plan-name { margin: 0 0 10px; }
+.ponencia-info ul { padding: 0; margin: 0 0 22px; list-style: none; display: grid; gap: 9px; font: 400 .86rem/1.5 var(--mono); }
+.ponencia-info li { padding-left: 22px; position: relative; color: var(--ink-2); }
+.ponencia-info li::before { content: "▸"; position: absolute; left: 2px; color: var(--accent); }
+.ponencia-info .btn { width: 100%; }
+@media (max-width: 900px) { .ponencia { grid-template-columns: 1fr; } }

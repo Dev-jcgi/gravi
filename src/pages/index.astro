@@ -38,7 +38,7 @@ const marquee = ['Tiempo', 'Distancia', 'Velocidad', 'v = d / t', 'MRU', 'Juego 
     <canvas class="streaks" data-rayas aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="badges">
-        <span class="pill acc"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z" /></svg><span><small>Foro Regional COMIE 2026</small><b>Región Noreste</b></span></span>
+        <a class="pill acc" href="#ponencia"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2 3 7v6c0 5 4 8.5 9 9 5-.5 9-4 9-9V7z" /></svg><span><small>Foro Regional COMIE 2026</small><b>Ver la ponencia →</b></span></a>
         <span class="pill"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17l7 4 7-4v-3.8L12 17z" /></svg><span><small>Proyecto de tesis</small><b>Juego serio · UNISUR</b></span></span>
         <span class="pill"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18v12H3zm2 2v8h14V7zm3 12h8v2H8z" /></svg><span><small>Sin instalar</small><b>Se juega en el navegador</b></span></span>
       </div>
@@ -104,6 +104,33 @@ const marquee = ['Tiempo', 'Distancia', 'Velocidad', 'v = d / t', 'MRU', 'Juego 
 
   <Tower />
   <Challenge />
+  <!-- PONENCIA COMIE 2026 -->
+  <section class="section wrap" id="ponencia">
+    <div class="head-rule reveal"><h2>Ponencia COMIE 2026</h2></div>
+    <p class="sub-mono reveal">«Serious games y neuroeducación: diseño de una intervención para enseñar movimiento rectilíneo uniforme». Foro Regional COMIE 2026 · Región Noreste.</p>
+    <div class="ponencia reveal">
+      <div class="window">
+        <div class="window-bar"><i></i><i></i><i></i><span>jcgi.lat/foro-2026</span><em class="status ok">● presentación</em></div>
+        <div class="deck-shell">
+          <iframe src={CONFIG.ponenciaUrl} title="Presentación de la ponencia Gravi en el Vacío, COMIE 2026" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+      </div>
+      <aside class="ponencia-info">
+        <p class="plan-name">Autores</p>
+        <p><b>Juan Carlos González</b> · Jala University<br /><b>Marcela Metlich</b> · Educreativo</p>
+        <p class="plan-name">En la presentación</p>
+        <ul>
+          <li>El problema y el orden invertido: primero el reto, después la fórmula</li>
+          <li>Diseño del juego con trazabilidad mecánica–objetivo</li>
+          <li>Resultados: aprendizaje y atención con EEG en el aula</li>
+          <li>La versión web y su arquitectura</li>
+        </ul>
+        <a class="btn btn-primary" href={CONFIG.ponenciaUrl} target="_blank" rel="noopener">Abrir la presentación ↗</a>
+        <p class="fine">Flechas o espacio para avanzar · F para pantalla completa</p>
+      </aside>
+    </div>
+  </section>
+
   <Diagramas />
 
   <!-- PERSONAJES -->
