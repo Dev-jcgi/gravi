@@ -79,7 +79,7 @@ Esfuerzo: **S** ≤ medio día · **M** 1–3 días · **L** 1 semana o más.
 | 3.2 | **GitHub Pages** (alternativa o espejo) | Repositorio `gravi-webgl`, build con Decompression Fallback, archivo `.nojekyll` |
 | 3.3 | **Sitio del proyecto** | Carpeta `Publicacion/web` de este proyecto; desplegable en GitHub Pages, Netlify o Vercel. Enlaza al juego, al GDD, al video y al roadmap |
 | 3.4 | **Video de presentación** | Carpeta `Publicacion/video` (HyperFrames); exportar MP4 1080p y subir a YouTube |
-| 3.5 | Página de **créditos y licencias** | Equipo, asesores, UNISUR, recursos de terceros |
+| 3.5 | Página de **créditos y licencias** | Equipo, asesores, universidad, recursos de terceros |
 | 3.6 | Formulario de **retroalimentación** para docentes y estudiantes | Enlazado desde el juego y el sitio |
 
 ## Fase 4 — Contenido futuro (lo que el GDD original planteaba)
